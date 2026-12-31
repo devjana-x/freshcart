@@ -19,7 +19,7 @@ public class SplashActivity extends AppCompatActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     private final Runnable openMain = () -> {
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, AuthActivity.class));
         finish();
     };
 
