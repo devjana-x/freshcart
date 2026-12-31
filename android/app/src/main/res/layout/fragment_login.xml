@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="20dp">
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log in"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:textColor="#153A30"
+        android:layout_marginTop="25dp"/>
+
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Use your FreshCart account."
+        android:textSize="16sp"
+        android:textColor="#777777"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="35dp"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Username"
+        android:textSize="18sp"
+        android:textColor="#333333"/>
+
+
+    <EditText
+        android:id="@+id/etUsername"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter username"
+        android:singleLine="true"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:backgroundTint="#EDEFE7"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password"
+        android:textSize="18sp"
+        android:textColor="#333333"
+        android:layout_marginTop="25dp"/>
+
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:backgroundTint="#EDEFE7"/>
+
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        />
+
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Log in"
+        android:textSize="20sp"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#087653"/>
+
+
+    <Button
+        android:id="@+id/btnBackWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Back to welcome"
+        android:textColor="#153A30"
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:backgroundTint="#F3F3EC"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="35dp"/>
+
+</LinearLayout>

@@ -1,5 +1,6 @@
 package lb.edu.ul.freshcart;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +14,7 @@ import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.navigation.NavigationView;
 
 public class MainActivity extends AppCompatActivity {
@@ -44,7 +46,23 @@ public class MainActivity extends AppCompatActivity {
 
         NavigationView nv = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(nv, navController);
+
+        nv.getMenu().findItem(R.id.Logout).setOnMenuItemClickListener(item -> {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Log out of FreshCart?")
+                    .setMessage("You'll need to sign in again.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Log out", (dialog, which) -> logout())
+                    .show();
+            return true;
+        });
     }
+    private void logout() {
+        Intent intent = new Intent(this, AuthActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+    }
+
     public boolean onSupportNavigateUp() {
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.navHostContainer);
