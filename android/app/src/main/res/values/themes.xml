@@ -1,8 +1,16 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.FreshCart" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <style name="Base.Theme.FreshCart" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#39834D</item>
+        <item name="android:windowBackground">@color/cream</item>
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorSurface">@color/cream</item>
+        <!-- Bottom navigation -->
+        <item name="colorSurfaceContainer">@color/cream</item>
+        <!-- Drawer -->
+        <item name="colorSurfaceContainerLow">@color/cream</item>
+        <!-- Selected item pill -->
+        <item name="colorSecondaryContainer">#E3F5EA</item>
+        <item name="colorOnSecondaryContainer">#263D32</item>
     </style>
 
     <style name="Theme.FreshCart" parent="Base.Theme.FreshCart" />
