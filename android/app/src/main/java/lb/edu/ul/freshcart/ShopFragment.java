@@ -1,5 +1,7 @@
 package lb.edu.ul.freshcart;
 
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.core.view.GravityCompat;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -7,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,9 +23,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
+import lb.edu.ul.freshcart.data.ProductData;
 import lb.edu.ul.freshcart.models.Product;
 import lb.edu.ul.freshcart.adapters.ProductAdapter;
 import lb.edu.ul.freshcart.adapters.CategoryAdapter;
@@ -36,7 +39,7 @@ public class ShopFragment extends Fragment {
     // Search and text views
     private EditText searchEditText;
     private TextView greetingText;
-    private TextView cartCountText;
+    private ImageButton cartButton;
 
     // Adapters
     private ProductAdapter productAdapter;
@@ -75,19 +78,17 @@ public class ShopFragment extends Fragment {
         greetingText =
                 view.findViewById(R.id.greetingText);
 
-        cartCountText =
-                view.findViewById(R.id.cartCountText);
+        cartButton =
+                view.findViewById(R.id.cartButton);
 
 
         // 2. Display greeting
         greetingText.setText("Hello, Maya");
 
-        // 3. Initialize product lists
-        allProducts = new ArrayList<>();
-        filteredProducts = new ArrayList<>();
-
-        // 4. Add sample products
-        loadProducts();
+        // 3. Load all products
+        selectedCategory = "All";
+        allProducts = ProductData.products();
+        filteredProducts = new ArrayList<>(allProducts);
 
         // 5. Set up product RecyclerView
         setupProductsRecyclerView();
@@ -99,49 +100,13 @@ public class ShopFragment extends Fragment {
         setupSearch();
 
         // 8. Cart navigation
-        cartCountText.setOnClickListener(v -> {
+        cartButton.setOnClickListener(v -> {
             BottomNavigationView bottomNav =
                     requireActivity().findViewById(R.id.bottom_nav_view);
             bottomNav.setSelectedItemId(R.id.cartFragment);
         });
 
         return view;
-    }
-
-    // Add sample products
-    private void loadProducts() {
-
-        allProducts.add(new Product(
-                1, "Red Apples", "1 kg", 2.50,
-                "Fruit", R.drawable.apples
-        ));
-
-        allProducts.add(new Product(
-                2, "Fresh Orange Juice", "1 L", 1.80,
-                "Fruit", R.drawable.orange_juice
-        ));
-
-        allProducts.add(new Product(
-                3, "Fresh Milk", "1 L", 2.00,
-                "Dairy", R.drawable.milk
-        ));
-
-        allProducts.add(new Product(
-                4, "Rustic Bread", "1 loaf", 3.00,
-                "Bakery", R.drawable.loaf
-        ));
-
-        allProducts.add(new Product(
-                5, "Eggs", "1 carton", 1.75,
-                "Dairy", R.drawable.eggs
-        ));
-
-        allProducts.add(new Product(
-                6, "Bananas", "1 kg", 1.25,
-                "Fruit", R.drawable.banana
-        ));
-
-        filteredProducts.addAll(allProducts);
     }
 
     // Configure product RecyclerView
@@ -169,10 +134,6 @@ public class ShopFragment extends Fragment {
     // Configure category RecyclerView
     private void setupCategoriesRecyclerView() {
 
-        List<String> categories = Arrays.asList(
-                "All", "Fruit", "Dairy", "Bakery"
-        );
-
         // Display categories horizontally
         categoriesRecyclerView.setLayoutManager(
                 new LinearLayoutManager(
@@ -184,7 +145,7 @@ public class ShopFragment extends Fragment {
 
         // Create category adapter
         categoryAdapter = new CategoryAdapter(
-                categories,
+                ProductData.categories(),
                 category -> {
                     selectedCategory = category;
                     filterProducts();
@@ -246,5 +207,6 @@ public class ShopFragment extends Fragment {
         }
 
         productAdapter.setProducts(filteredProducts);
+        productsRecyclerView.scrollToPosition(0);
     }
 }

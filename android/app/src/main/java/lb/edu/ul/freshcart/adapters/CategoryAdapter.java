@@ -11,19 +11,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import lb.edu.ul.freshcart.R;
+import lb.edu.ul.freshcart.data.ProductData;
 
 public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder> {
-
-    private List<String> categories;
-    private int selectedPosition = 0;
-    private OnCategoryClickListener listener;
 
     public interface OnCategoryClickListener {
         void onCategoryClick(String category);
     }
 
-    public CategoryAdapter(List<String> categories,
-                           OnCategoryClickListener listener) {
+    private final List<String> categories;
+    private final OnCategoryClickListener listener;
+    private int selectedPosition = 0;
+
+    public CategoryAdapter(List<String> categories, OnCategoryClickListener listener) {
         this.categories = categories;
         this.listener = listener;
     }
@@ -31,49 +31,27 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
     @NonNull
     @Override
     public CategoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_category, parent, false);
-
         return new CategoryViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull CategoryViewHolder holder, int position) {
-
         String category = categories.get(position);
+        holder.name.setText(category);
+        holder.icon.setText(ProductData.iconFor(category));
+        holder.itemView.setSelected(position == selectedPosition);
 
-        holder.categoryName.setText(category);
+        holder.itemView.setOnClickListener(v -> {
+            int clicked = holder.getBindingAdapterPosition();
+            if (clicked == RecyclerView.NO_POSITION) return;
 
-        boolean isSelected = position == selectedPosition;
-
-        holder.categoryName.setBackgroundResource(
-                isSelected
-                        ? R.drawable.bg_category_selected
-                        : R.drawable.bg_category_unselected
-        );
-
-        holder.categoryName.setTextColor(
-                isSelected
-                        ? android.graphics.Color.WHITE
-                        : android.graphics.Color.parseColor("#122F29")
-        );
-
-        holder.categoryName.setOnClickListener(v -> {
-
-            int previousPosition = selectedPosition;
-            selectedPosition = holder.getAdapterPosition();
-
-            if (selectedPosition == RecyclerView.NO_POSITION) {
-                return;
-            }
-
-            notifyItemChanged(previousPosition);
-            notifyItemChanged(selectedPosition);
-
-            if (listener != null) {
-                listener.onCategoryClick(category);
-            }
+            int previous = selectedPosition;
+            selectedPosition = clicked;
+            notifyItemChanged(previous);
+            notifyItemChanged(clicked);
+            listener.onCategoryClick(category);
         });
     }
 
@@ -82,14 +60,14 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
         return categories.size();
     }
 
-    public static class CategoryViewHolder extends RecyclerView.ViewHolder {
+    static class CategoryViewHolder extends RecyclerView.ViewHolder {
+        final TextView icon;
+        final TextView name;
 
-        TextView categoryName;
-
-        public CategoryViewHolder(@NonNull View itemView) {
+        CategoryViewHolder(@NonNull View itemView) {
             super(itemView);
-
-            categoryName = itemView.findViewById(R.id.categoryName);
+            icon = itemView.findViewById(R.id.categoryIcon);
+            name = itemView.findViewById(R.id.categoryName);
         }
     }
 }

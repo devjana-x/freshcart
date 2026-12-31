@@ -1,4 +1,3 @@
-
 package lb.edu.ul.freshcart.adapters;
 
 import android.view.LayoutInflater;
@@ -12,8 +11,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import lb.edu.ul.freshcart.R;
+import lb.edu.ul.freshcart.data.ProductData;
 import lb.edu.ul.freshcart.models.Product;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
@@ -49,10 +50,17 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.productName.setText(product.getName());
         holder.productUnit.setText(product.getUnit());
         holder.productPrice.setText(
-                String.format("$%.2f", product.getPrice())
+                String.format(Locale.US, "$%.2f", product.getPrice())
         );
 
-        holder.productImage.setImageResource(product.getImageResId());
+        boolean hasPhoto = product.getImageResId() != 0;
+        holder.productImage.setVisibility(hasPhoto ? View.VISIBLE : View.GONE);
+        holder.productIcon.setVisibility(hasPhoto ? View.GONE : View.VISIBLE);
+        if (hasPhoto) {
+            holder.productImage.setImageResource(product.getImageResId());
+        } else {
+            holder.productIcon.setText(ProductData.iconFor(product.getCategory()));
+        }
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
@@ -78,6 +86,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         TextView productName;
         TextView productUnit;
         TextView productPrice;
+        TextView productIcon;
 
         public ProductViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -86,6 +95,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             productName = itemView.findViewById(R.id.productName);
             productUnit = itemView.findViewById(R.id.productUnit);
             productPrice = itemView.findViewById(R.id.productPrice);
+            productIcon = itemView.findViewById(R.id.productIcon);
         }
     }
 }
