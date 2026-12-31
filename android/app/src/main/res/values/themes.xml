@@ -1,17 +1,22 @@
 <resources>
     <style name="Base.Theme.FreshCart" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#39834D</item>
-        <item name="android:windowBackground">@color/cream</item>
-        <item name="android:colorBackground">@color/cream</item>
-        <item name="colorSurface">@color/cream</item>
+        <item name="colorPrimary">#006B4C</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="colorSurface">@android:color/white</item>
         <!-- Bottom navigation -->
-        <item name="colorSurfaceContainer">@color/cream</item>
+        <item name="colorSurfaceContainer">@android:color/white</item>
         <!-- Drawer -->
-        <item name="colorSurfaceContainerLow">@color/cream</item>
+        <item name="colorSurfaceContainerLow">@android:color/white</item>
         <!-- Selected item pill -->
         <item name="colorSecondaryContainer">#E3F5EA</item>
-        <item name="colorOnSecondaryContainer">#263D32</item>
+        <item name="colorOnSecondaryContainer">#122F29</item>
     </style>
 
     <style name="Theme.FreshCart" parent="Base.Theme.FreshCart" />
+
+    <style name="ShapeAppearance.FreshCart.Image" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
 </resources>

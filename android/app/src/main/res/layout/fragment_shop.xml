@@ -4,15 +4,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFDF8"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp">
+    android:background="#FFFFFF"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp">
 
     <!-- Greeting and Cart -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
+        android:layout_marginHorizontal="6dp"
         android:gravity="center_vertical"
         android:paddingTop="12dp"
         android:paddingBottom="16dp">
@@ -22,17 +23,17 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/hello_maya"
-            android:textColor="#263D32"
-            android:textSize="22sp"
+            android:text="Hello, Maya"
+            android:textColor="#122F29"
+            android:textSize="28sp"
             android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/cartCountText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/cart_2"
-            android:textColor="#39834D"
+            android:text="Cart (2)"
+            android:textColor="#006B4C"
             android:textSize="15sp"
             android:textStyle="bold"
             android:padding="8dp"/>
@@ -42,37 +43,27 @@
     <!-- Search Bar -->
     <EditText
         android:id="@+id/searchEditText"
+        android:layout_marginHorizontal="6dp"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:hint="@string/search_products"
+        android:hint="Search products"
         android:singleLine="true"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:textSize="15sp"
-        android:textColor="#263D32"
+        android:textColor="#122F29"
         android:textColorHint="#858B85"
-        android:background="#F1F3EF"/>
+        android:background="@drawable/bg_search"/>
 
     <!-- Categories RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/categoriesRecyclerView"
+        android:layout_marginHorizontal="6dp"
         android:layout_width="match_parent"
         android:layout_height="55dp"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
         android:overScrollMode="never"/>
-
-    <!-- Products Title -->
-    <TextView
-        android:id="@+id/productsTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/popular_products"
-        android:textColor="#263D32"
-        android:textSize="19sp"
-        android:textStyle="bold"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="10dp"/>
 
     <!-- Products Grid RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView

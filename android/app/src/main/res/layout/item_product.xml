@@ -1,46 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="10dp"
     android:layout_margin="6dp"
-    android:background="@android:color/white">
+    android:background="@drawable/bg_product_card"
+    android:orientation="vertical"
+    android:padding="8dp">
 
-    <ImageView
+    <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/productImage"
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="110dp"
+        android:contentDescription="@string/product_image"
         android:scaleType="centerCrop"
         android:src="@drawable/apples"
-        android:contentDescription="@string/product_image" />
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.FreshCart.Image" />
 
     <TextView
         android:id="@+id/productName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:maxLines="2"
+        android:minLines="2"
+        android:ellipsize="end"
         android:text="@string/fresh_apples"
+        android:textColor="#122F29"
         android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#333333" />
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/productUnit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/_1_kg"
-        android:textSize="13sp"
-        android:textColor="#777777" />
+        android:textColor="#66756F"
+        android:textSize="14sp" />
 
-    <TextView
-        android:id="@+id/productPrice"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="@string/_3_50"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#4CAF50" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <TextView
+            android:id="@+id/productPrice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/_3_50"
+            android:textColor="#006B4C"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text="›"
+            android:textColor="#006B4C"
+            android:textSize="22sp" />
+    </LinearLayout>
 </LinearLayout>

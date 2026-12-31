@@ -56,7 +56,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.Catego
         holder.categoryName.setTextColor(
                 isSelected
                         ? android.graphics.Color.WHITE
-                        : android.graphics.Color.DKGRAY
+                        : android.graphics.Color.parseColor("#122F29")
         );
 
         holder.categoryName.setOnClickListener(v -> {
