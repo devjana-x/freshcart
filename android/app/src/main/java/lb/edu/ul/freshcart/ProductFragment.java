@@ -8,7 +8,6 @@ import android.widget.Toast;
 import android.widget.ImageView;
 
 import androidx.fragment.app.Fragment;
-import androidx.navigation.fragment.NavHostFragment;
 
 public class ProductFragment extends Fragment {
 
@@ -20,7 +19,7 @@ public class ProductFragment extends Fragment {
     TextView txtStock;
     TextView txtQuantity;
 
-    Button btnBack;
+
     Button btnMinus;
     Button btnPlus;
     Button btnAddToCart;
@@ -71,7 +70,7 @@ public class ProductFragment extends Fragment {
         txtStock = view.findViewById(R.id.txtStock);
         txtQuantity = view.findViewById(R.id.txtQuantity);
 
-        btnBack = view.findViewById(R.id.btnBack);
+
         btnMinus = view.findViewById(R.id.btnMinus);
         btnPlus = view.findViewById(R.id.btnPlus);
         btnAddToCart = view.findViewById(R.id.btnAddToCart);
@@ -154,14 +153,6 @@ public class ProductFragment extends Fragment {
             }
         });
 
-        // Return to the previous navigation destination
-        btnBack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                NavHostFragment.findNavController(ProductFragment.this)
-                        .popBackStack();
-            }
-        });
 
     }
 
