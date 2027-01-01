@@ -19,7 +19,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
+import androidx.navigation.fragment.NavHostFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
@@ -120,11 +120,19 @@ public class ShopFragment extends Fragment {
         // Create adapter
         productAdapter = new ProductAdapter(
                 filteredProducts,
-                product -> Toast.makeText(
-                        requireContext(),
-                        product.getName(),
-                        Toast.LENGTH_SHORT
-                ).show()
+                product -> {
+                    Bundle args = new Bundle();
+                    args.putString("productName", product.getName());
+                    args.putString("category",
+                            product.getCategory() + " / " + product.getUnit());
+                    args.putString("description",
+                            product.getName() + ", " + product.getUnit() + ".");
+                    args.putDouble("price", product.getPrice());
+                    args.putInt("productImage", product.getImageResId());
+
+                    NavHostFragment.findNavController(this)
+                            .navigate(R.id.productFragment, args);
+                }
         );
 
         // Attach adapter
