@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="20dp">
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create account"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:textColor="#153A30"
+        android:layout_marginTop="25dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Customer registration"
+        android:textSize="14sp"
+        android:textColor="#777777"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="30dp"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Username"
+        android:textSize="15sp"
+        android:textColor="#333333"/>
+
+    <EditText
+        android:id="@+id/etUsername"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter username"
+        android:singleLine="true"
+        android:padding="12dp"
+        android:backgroundTint="#EDEFE7"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Password"
+        android:textSize="15sp"
+        android:textColor="#333333"/>
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Enter password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:backgroundTint="#EDEFE7"/>
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Confirm password"
+        android:textSize="15sp"
+        android:textColor="#333333"
+        android:layout_marginTop="20dp"/>
+
+    <EditText
+        android:id="@+id/etConfirmPassword"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Confirm password"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:backgroundTint="#EDEFE7"/>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        />
+
+    <Button
+        android:id="@+id/btnCreate"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Create account"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#087653"
+        android:layout_marginTop="20dp"/>
+    <Button
+        android:id="@+id/btnBackWelcome"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Back to Welcome"
+        android:textColor="#153A30"
+        android:textStyle="bold"
+        android:backgroundTint="#E3F3EA"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>

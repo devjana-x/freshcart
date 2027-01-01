@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="FreshCart"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#153A30"
+        android:layout_marginTop="25dp"/>
+
+    <ImageView
+        android:id="@+id/groceryImage"
+        android:layout_width="match_parent"
+        android:layout_height="190dp"
+        android:layout_marginTop="12dp"
+        android:src="@drawable/welcome_image"
+        android:scaleType="centerCrop"
+        android:contentDescription="Fresh groceries"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Your local grocery"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#153A30"
+        android:gravity="center"
+        android:layout_marginTop="12dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fresh food, one basket at a time."
+        android:textSize="15sp"
+        android:textColor="#777777"
+        android:gravity="center"
+        android:layout_marginTop="8dp"/>
+
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/btnCreateAccount"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Create account"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#087653"/>
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Log in"
+        android:textColor="#153A30"
+        android:textStyle="bold"
+        android:backgroundTint="#E3F3EA"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>
